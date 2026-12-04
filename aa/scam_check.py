@@ -133,7 +133,7 @@ def check_page_text(text: str) -> dict:
         hits.append("asks for seed phrase")
     if "approve all" in low or "set approval for all" in low:
         hits.append("asks for unlimited approval")
-    verdict = "bad" if "seed phrase" in hits else ("warn" if len(hits) >= 2 else "ok")
+    verdict = "bad" if ("seed phrase" in hits or "asks for seed phrase" in hits) else ("warn" if len(hits) >= 2 else "ok")
     return {"verdict": verdict, "reasons": hits, "hits": hits}
 
 

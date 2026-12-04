@@ -30,3 +30,12 @@ def test_bad_host(home):
     from aa import scam_check
 
     assert scam_check.check_url("http://127.0.0.1:8080")["verdict"] == "warn"
+
+def test_seed_ask_is_bad(home):
+    from aa import scam_check
+
+    v = scam_check.check_page_text("Requesting signature to verify your seed")
+    assert v["verdict"] == "bad"
+
+
+
